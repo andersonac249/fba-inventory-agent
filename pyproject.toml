@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fba-inventory-agent"
+version = "0.0.1"
+description = "Inventory planning for a simulated Amazon FBA seller: forecasts, reorder rules, and an LLM agent on exceptions."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyyaml>=6.0",
+    "lightgbm>=4.3",
+    "openai>=1.40",
+]
+
+[project.optional-dependencies]
+data = ["kaggle>=1.6"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: needs a running model server (skipped unless FIA_LIVE=1)"]
+
+[tool.ruff]
+line-length = 100

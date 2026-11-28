@@ -1,0 +1,8 @@
+# Model server for the agent. Any server that accepts OpenAI-format chat requests works
+# (Strata, vLLM, llama.cpp, Ollama). Override with FIA_BASE_URL / FIA_MODEL.
+base_url: http://localhost:8088/v1
+model: qwen3.8-flash-next
+api_key: not-needed          # local servers ignore it; the client requires a value
+temperature: 0.2
+max_tokens: 4096
+timeout_seconds: 600
